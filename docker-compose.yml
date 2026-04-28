@@ -1,0 +1,14 @@
+services:
+  backend:  
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: backend_app
+    network_mode: host
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:5432/tareas_db
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: postgres
+    restart: unless-stopped
+    # Sin depends_on porque no hay red compartida
+    # Sin networks porque no hay red compartida
